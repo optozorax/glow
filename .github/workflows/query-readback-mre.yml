@@ -1,0 +1,22 @@
+name: Query Readback MRE
+
+on:
+  push:
+    branches:
+      - mre/query-object-readback-macos
+      - fix/query-object-readback-loader
+  workflow_dispatch:
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo run --manifest-path examples/query-readback/Cargo.toml
